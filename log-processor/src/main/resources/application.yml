@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: log-processor
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: log-processor-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+
+  datasource:
+    url: jdbc:h2:mem:logdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+server:
+  port: 8082
+
+# show DLQ log, only for development
+#logging:
+#  level:
+#    org.springframework.kafka: WARN
+#    com.learn: DEBUG
